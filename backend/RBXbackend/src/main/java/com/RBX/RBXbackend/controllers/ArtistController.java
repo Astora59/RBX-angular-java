@@ -28,4 +28,6 @@ public class ArtistController {
         return new ResponseEntity<>(savedArtist, HttpStatus.CREATED);
     }
 
+
+
 }

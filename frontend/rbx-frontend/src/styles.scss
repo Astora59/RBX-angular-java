@@ -1,7 +1,13 @@
 /* You can add global styles to this file, and also import other style files */
-body {
-    margin: 0 !important;
+@font-face {
+    font-family: "Cordata";
+    src: url("/Px437_Cordata_PPC-400.woff2") format('woff2')
 }
+body {
+  font-family: "Cordata", monospace;
+}
+
+
 
 :root {
   --crt-red: rgb(218, 49, 49);
@@ -14,11 +20,15 @@ html {
   font-family: "Courier New", monospace;
   min-height: 100%;
   margin: 0;
+
 }
 main {
   height: 100vh;
   height: 100dvh;
   color: rgba(255, 255, 255, 0.75);
+  background-image: "/assets/hypno_other_blue.gif";
+  background-size: 100%;
+  background-repeat: repeat;
 }
 
 .link {

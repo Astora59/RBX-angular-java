@@ -1,0 +1,63 @@
+<div class="container" >
+  <a routerLink="/" class="lightblue">← Retour</a>
+
+  @if (artist) {
+    <div class="artist-container">
+      <img class="artist-thumbnail" [src]="artist.artist_thumbnail" [alt]="artist.artist_name" />
+      <div class="artist-title">
+        <h1 class="pink">{{ artist.artist_name }}</h1>
+        <p class="yellow">{{ artist.artist_genre }}</p>
+        <!-- <iframe width="0" height="0" src="https://www.youtube.com/embed/Yt15YJqYf8o?start=65&enablejsapi=1" title="music" frameborder="0" allow="autoplay;" loading="lazy"></iframe> -->
+        @if (artist.artist_vid) {
+          <div id="yt-player"></div>
+        }
+        <div class="window" style="width:320px">
+          <div class="title-bar">
+            <div class="title-bar-text">
+              <img src="https://i.ibb.co/CpV6yWxG/Untitled70-20260806110652.png" style="width: 20px;"/>CD Player
+            </div>
+            <div class="title-bar-controls">
+              <p id="butt" class="minimize"></p>
+              <p id="butt" class="maximize"></p>
+              <p id="butt" class="close"></p>
+            </div>
+          </div>
+
+          <div class="window-body">
+            <p class="toptoptop"><span><u>D</u>isc</span> <span><u>V</u>iew</span> <span><u>O</u>ptions</span> <span><u>H</u>elp</span></p>
+            <p id="text2">[00] 00:00</p>
+
+            <div class="buttontos">
+              <p id="butt" (click)="play()">▶ </p>
+              <p id="butt" (click)="pause()" style="min-width:20px;max-width:20px;margin-inline:0px">❚❚ </p>
+              <p id="butt" (click)="stop()" style="min-width:20px;max-width:20px"><span>◼</span> </p>
+              <p id="butt" style="min-width:20px;max-width:20px;margin-top:5px">❚◄◄ </p>
+              <p id="butt" style="min-width:20px;max-width:20px;margin-top:5px;margin-left:0px">◄◄ </p>
+              <p id="butt" style="min-width:20px;max-width:20px;margin-top:5px;margin-left:0px">►► </p>
+              <p id="butt" style="min-width:20px;max-width:20px;margin-top:5px;margin-left:0px">►►❚ </p>
+              <p id="butt" style="min-width:20px;max-width:20px;margin-top:5px;margin-left:0px"><span>❚ ►</span></p>
+            </div>
+
+            <div class="ahhh">
+              <p id="label"><u>A</u>rtist:</p>
+              <p id="text" class="artist">{{ artist.artist_name }}</p>
+            </div>
+          </div>
+
+          <div class="status-bar">
+            <p class="status-bar-field">Total Play: 00:00 m:s</p>
+            <p class="status-bar-field">Track: 00:00 m:s</p>
+          </div>
+        </div>
+        <!--------- CD Player Code End --------->
+      </div>
+
+    </div>
+    <p class="pink">{{ artist.artist_description }}</p>
+    <a [href]="'mailto:' + artist.artist_contact" class="lightblue">Contact</a>
+  } @else if (notFound) {
+    <p class="pink">Artiste introuvable.</p>
+  } @else {
+    <p class="pink">Chargement…</p>
+  }
+</div>

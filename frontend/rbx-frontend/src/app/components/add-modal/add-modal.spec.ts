@@ -1,18 +1,18 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { LoadingScreen } from './loading-screen';
+import { AddModal } from './add-modal';
 
-describe('LoadingScreen', () => {
-  let component: LoadingScreen;
-  let fixture: ComponentFixture<LoadingScreen>;
+describe('AddModal', () => {
+  let component: AddModal;
+  let fixture: ComponentFixture<AddModal>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [LoadingScreen]
+      imports: [AddModal]
     })
     .compileComponents();
 
-    fixture = TestBed.createComponent(LoadingScreen);
+    fixture = TestBed.createComponent(AddModal);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });

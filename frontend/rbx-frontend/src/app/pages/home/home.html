@@ -1,1 +1,16 @@
-<app-loading-screen *ngIf="isLoading" [progress]="loadingProgress"></app-loading-screen>
+<header>
+  <div class="title-container">
+    <h1 class="lightblue">RBX</h1>
+    <p (click)="openModal()" style="z-index: 20;" class="pink">A propos</p>
+  </div>
+</header>
+<nav #nav id="nav">
+  @for (artist of myData; track artist.artist_id) {
+    @if (artist.artist_status !== 'attente') {
+      <a [routerLink]="['/artists', artist.artist_id]" (mousemove)="onLinkMove($event)">
+        <span>{{ artist.artist_name }}</span>
+        <img [src]="artist.artist_thumbnail" [alt]="artist.artist_name" />
+      </a>
+    }
+  }
+</nav>

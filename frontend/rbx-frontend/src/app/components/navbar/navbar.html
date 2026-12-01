@@ -1,0 +1,8 @@
+<div class="navbarContainer">
+  <h2>Nos artistes</h2>
+  <div>
+    @for (artist of artists$ | async; track artist.artist_id) {
+      <p>{{ artist.artist_name }} ({{ artist.artist_genre }})</p>
+    }
+  </div>
+</div>
