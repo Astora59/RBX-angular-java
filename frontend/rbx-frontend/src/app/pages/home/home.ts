@@ -3,6 +3,7 @@ import { Artist, ArtistService } from '../../services/artist-service';
 import { RouterLink } from '@angular/router';
 import { Dialog } from '@angular/cdk/dialog';
 import { Modal } from '../../components/modal/modal';
+import { AddModal } from '../../components/add-modal/add-modal';
 @Component({
   selector: 'app-home',
   imports: [RouterLink],
@@ -49,4 +50,8 @@ export class Home implements OnInit {
   protected openModal() {
     this.dialog.open(Modal);
   }
+
+  protected openAddModal() {
+  this.dialog.open(AddModal);
+}
 }

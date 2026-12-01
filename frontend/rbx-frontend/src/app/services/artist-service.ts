@@ -1,4 +1,4 @@
-import { Injectable, OnInit } from '@angular/core';
+import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 
 export interface Artist {
@@ -12,9 +12,12 @@ export interface Artist {
   artist_status: string;
 }
 
+export type NewArtist = Omit<Artist, 'artist_id' | 'artist_status'>;
 @Injectable({
   providedIn: 'root',
 })
+
+
 export class ArtistService {
   private apiUrl = 'http://localhost:8080/artists';
   constructor(private http: HttpClient) {}
@@ -24,4 +27,11 @@ export class ArtistService {
     return this.http.get<Artist[]>(this.apiUrl);
   }
   
+ 
+
+  // dans la classe ArtistService
+  postArtist(artist: NewArtist) {
+    return this.http.post<Artist>(this.apiUrl, artist);
+  }
+
 }

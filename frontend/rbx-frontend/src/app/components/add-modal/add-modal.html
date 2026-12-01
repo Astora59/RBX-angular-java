@@ -1,1 +1,10 @@
-<p>add-modal works!</p>
+<form [formGroup]="form" (ngSubmit)="submit()">
+  <input formControlName="artist_name" placeholder="Nom" />
+  <input formControlName="artist_genre" placeholder="Genre" />
+  <input formControlName="artist_contact" placeholder="Contact" />
+  <input formControlName="artist_thumbnail" placeholder="URL de la miniature" />
+  <input formControlName="artist_vid" placeholder="URL de la vidéo" />
+  <textarea formControlName="artist_description" placeholder="Description"></textarea>
+  <button type="submit" [disabled]="form.invalid || sending">Envoyer</button>
+  @if (error) { <p>{{ error }}</p> }
+</form>
