@@ -37,4 +37,9 @@ export class AddModal {
       },
     });
   }
+
+    protected closeModal() {
+    this.dialogRef?.close();
+  }
+
 }
