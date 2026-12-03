@@ -1,0 +1,29 @@
+services:
+  db:
+    image: postgres:16
+    restart: always
+    environment:
+      POSTGRES_DB: rbx_db
+      POSTGRES_USER: ${DB_USERNAME}
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+  backend:
+    image: ghcr.io/astora59/rbx-backend:latest
+    restart: always
+    depends_on: [db]
+    environment:
+      DB_URL: jdbc:postgresql://db:5432/rbx_db
+      DB_USERNAME: ${DB_USERNAME}
+      DB_PASSWORD: ${DB_PASSWORD}
+
+  frontend:
+    image: ghcr.io/astora59/rbx-frontend:latest
+    restart: always
+    depends_on: [backend]
+    ports:
+      - "80:80"
+
+volumes:
+  pgdata:

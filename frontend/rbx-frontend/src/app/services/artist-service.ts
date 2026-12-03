@@ -19,7 +19,7 @@ export type NewArtist = Omit<Artist, 'artist_id' | 'artist_status'>;
 
 
 export class ArtistService {
-  private apiUrl = 'http://localhost:8080/artists';
+  private apiUrl = '/api/artists';
   constructor(private http: HttpClient) {}
 
 

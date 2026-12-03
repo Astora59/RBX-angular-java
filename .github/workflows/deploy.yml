@@ -1,0 +1,41 @@
+name: Deploy
+on:
+  push:
+    branches: [main]
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - uses: docker/build-push-action@v6
+        with:
+          context: backend/RBXbackend
+          push: true
+          tags: ghcr.io/astora59/rbx-backend:latest
+
+      - uses: docker/build-push-action@v6
+        with:
+          context: frontend/rbx-frontend
+          push: true
+          tags: ghcr.io/astora59/rbx-frontend:latest
+
+      - uses: appleboy/ssh-action@v1.2.0
+        with:
+          host: ${{ secrets.SSH_HOST }}
+          username: ${{ secrets.SSH_USER }}
+          key: ${{ secrets.SSH_KEY }}
+          script: |
+            cd /opt/rbx
+            docker compose pull
+            docker compose up -d
